@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARACHI BIRYANI | Authentic Pakistani Cuisine — Hara, Riyadh</title>
+    <meta name="description" content="Experience the authentic heritage of Karachi Biryani. Elevated dining from the heart of Hara, Riyadh.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        kb: { accent: '#d4af37', dark: '#050a08', warm: '#fdfbf7' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ── RESET & BASE ── */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body, .glass, nav, div, p, span, h1, h2, h3, h4, button, section, footer, input, textarea {
+            transition: background-color 0.7s cubic-bezier(0.4,0,0.2,1),
+                        border-color 0.7s cubic-bezier(0.4,0,0.2,1),
+                        color 0.7s cubic-bezier(0.4,0,0.2,1),
+                        box-shadow 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        body {
+            background: #faf8f4;
+            background-image: radial-gradient(ellipse 120% 60% at 50% -10%, #e8ddd0 0%, transparent 70%);
+            color: #1a1713;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        html.dark body {
+            background: #050a08;
+            background-image: radial-gradient(ellipse 120% 60% at 50% -10%, #0a1f15 0%, transparent 70%);
+            color: #f0ebe3;
+        }
+        html[lang="ar"] body { font-family: 'Tajawal', sans-serif; }
+
+        /* ── GLASS SYSTEM ── */
+        .glass {
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 8px 32px -8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+        html.dark .glass {
+            background: rgba(10,31,21,0.45);
+            border: 1px solid rgba(212,175,55,0.15); 
+            box-shadow: 0 8px 32px -8px rgba(0,0,0,0.6), inset 0 1px 0 rgba(212,175,55,0.05);
+        }
+        .glass-strong {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 12px 48px -12px rgba(0,0,0,0.1);
+        }
+        html.dark .glass-strong {
+            background: rgba(5,10,8,0.85);
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+        .gold-border { border: 1px solid rgba(212,175,55,0.5); box-shadow: 0 0 24px rgba(212,175,55,0.15), inset 0 1px 0 rgba(212,175,55,0.1); }
+
+        html[lang="en"] .ar-only { display: none !important; }
+        html[lang="ar"] .en-only { display: none !important; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none !important; }
+
+        .tab-active { background: #1a1713 !important; color: #fff !important; }
+        html.dark .tab-active { background: #d4af37 !important; color: #000 !important; font-weight: 900; }
+
+        @keyframes toastPop {
+            0%   { transform: translate(-50%,-200%) scale(0.9); opacity:0; }
+            12%  { transform: translate(-50%, 16px) scale(1.02); opacity:1; }
+            15%  { transform: translate(-50%, 12px) scale(1); opacity:1; }
+            80%  { transform: translate(-50%, 12px) scale(1); opacity:1; }
+            100% { transform: translate(-50%,-200%) scale(0.9); opacity:0; }
+        }
+        .toast-show { animation: toastPop 3.2s cubic-bezier(0.4,0,0.2,1) forwards; }
+
+        .marquee-wrap {
+            overflow: hidden; width:100%;
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+        .marquee-track { display:flex; width:max-content; gap:1.25rem; }
+        .marquee-track:hover { animation-play-state: paused; }
+        html[lang="en"] .marquee-track { animation: marqLeft 40s linear infinite; }
+        html[lang="ar"] .marquee-track { animation: marqRight 40s linear infinite; }
+        @keyframes marqLeft  { to { transform: translateX(-50%); } }
+        @keyframes marqRight { to { transform: translateX(50%); } }
+
+        @keyframes beanFall {
+            0%   { transform: translateY(-8vh) rotate(0deg); opacity:0; }
+            8%   { opacity:.6; }
+            90%  { opacity:.6; }
+            100% { transform: translateY(108vh) rotate(400deg); opacity:0; }
+        }
+        .bean { position:fixed; top:-8%; z-index:0; pointer-events:none; animation: beanFall linear infinite; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+        html.dark .bean { opacity:.3; }
+
+        @keyframes countUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+        .stat-num { animation: countUp 0.6s ease both; }
+
+        .menu-card { cursor:pointer; }
+        .menu-card:hover { transform: translateY(-3px) scale(1.015); }
+        .menu-card { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s ease; }
+
+        .ring-track { fill:none; stroke: rgba(212,175,55,0.15); stroke-width:5; }
+        .ring-fill { fill:none; stroke:#d4af37; stroke-width:5; stroke-linecap:round; transform:rotate(-90deg); transform-origin:center; transition: stroke-dashoffset 1s linear; }
+
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+        .pulse { animation: pulse 1.8s ease-in-out infinite; }
+
+        .modal-enter { animation: modalIn 0.35s cubic-bezier(0.4,0,0.2,1) both; }
+        @keyframes modalIn { from{opacity:0;transform:scale(0.92) translateY(16px)} to{opacity:1;transform:none} }
+
+        @keyframes itemPop { 0%{transform:scale(1)} 40%{transform:scale(1.08)} 100%{transform:scale(1)} }
+        .item-pop { animation: itemPop 0.25s ease; }
+
+        .search-input:focus { outline:none; border-color:#d4af37; box-shadow: 0 0 0 3px rgba(212,175,55,0.15); }
+
+        html[dir="rtl"] #cartDrawer { right:auto; left:0; transform: translateX(-100%); border-radius:0 1.5rem 1.5rem 0; }
+        html[dir="rtl"] #cartDrawer.open { transform: translateX(0); }
+        #cartDrawer.open { transform: translateX(0) !important; }
+
+        .qty-btn { width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.1rem;line-height:1;transition:background 0.2s; cursor:pointer; }
+        .qty-btn:hover { background: rgba(212,175,55,0.2); }
+
+        .tracker-step { position:relative; }
+        .tracker-step:not(:last-child)::after { content:''; position:absolute; left:50%; top:100%; width:2px; height:24px; background:currentColor; opacity:0.2; transform:translateX(-50%); }
+        html[dir="rtl"] .tracker-step:not(:last-child)::after { left:auto; right:50%; transform:translateX(50%); }
+
+        .ripple-btn { position:relative; overflow:hidden; }
+        .ripple-btn::after { content:''; position:absolute; inset:0; background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%); transform:scale(0); opacity:0; border-radius:inherit; transition: transform 0.4s ease, opacity 0.4s ease; }
+        .ripple-btn:active::after { transform:scale(2.5); opacity:1; transition:none; }
+
+        .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
+        .reveal.visible { opacity:1; transform:none; }
+
+        #mainNav { transition: padding 0.3s ease, backdrop-filter 0.3s ease; }
+        #mainNav.scrolled .nav-inner { box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+
+        .allergen-tag { font-size:0.6rem; padding:1px 6px; border-radius:99px; background:rgba(212,175,55,0.15); color:#d4af37; font-weight:800; border: 1px solid rgba(212,175,55,0.3); }
+        .spicy-tag { font-size:0.6rem; padding:2px 6px; border-radius:99px; background:rgba(239,68,68,0.15); color:#ef4444; font-weight:800; border: 1px solid rgba(239,68,68,0.3); }
+
+        @media (max-width:640px) { .hero-title { font-size: clamp(2.4rem, 11vw, 4rem); } }
+    </style>
+</head>
+<body class="antialiased pb-28 relative">
+
+    <div id="particleLayer" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-0 left-1/2 -translate-x-1/2 z-[150] glass-strong !rounded-full px-5 py-3 text-sm font-semibold flex items-center gap-2.5 pointer-events-none border border-kb-accent/40 shadow-2xl" style="transform:translate(-50%,-200%)">
+        <span id="toastIcon" class="text-base text-kb-accent">✓</span>
+        <span id="toastMsg" class="text-kb-text dark:text-white"></span>
+    </div>
+
+    <!-- ══════ NAV ══════ -->
+    <nav id="mainNav" class="fixed w-full z-50 px-4 pt-4 pb-2">
+        <div class="nav-inner glass !rounded-[2rem] mx-auto max-w-5xl px-5 py-2.5 flex justify-between items-center">
+            <!-- Logo -->
+            <button onclick="scrollToTop()" class="flex items-center gap-2 hover:opacity-80 transition group">
+                <div class="w-10 h-10 rounded-full border-2 border-kb-accent flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform duration-300 bg-kb-dark">
+                    <span class="text-kb-accent font-black text-lg" style="font-family:'Playfair Display',serif;">K</span>
+                </div>
+                <div class="text-start rtl:text-end leading-none">
+                    <span class="font-black tracking-widest text-lg en-only block" style="font-family:'Playfair Display',serif;">KARACHI</span>
+                    <span class="font-bold text-[10px] tracking-[0.2em] text-kb-accent uppercase en-only block">Biryani</span>
+                    <span class="font-black text-xl ar-only block">كراشي برياني</span>
+                </div>
+            </button>
+
+            <!-- Status pill -->
+            <div class="hidden md:flex items-center gap-1.5 text-xs font-bold bg-kb-accent/10 text-kb-accent border border-kb-accent/20 px-4 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-kb-accent pulse"></span>
+                <span class="en-only">Open · Hara</span>
+                <span class="ar-only">مفتوح · حلة</span>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleSearch()" id="searchBtn" class="w-9 h-9 glass !rounded-full flex items-center justify-center hover:scale-105 transition text-base">🔍</button>
+                <button onclick="toggleTheme()" class="w-9 h-9 glass !rounded-full flex items-center justify-center hover:scale-105 transition text-base">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <button onclick="toggleLang()" class="glass !rounded-full px-3 py-2 text-xs font-bold hover:scale-105 transition">
+                    <span class="en-only">عربي</span><span class="ar-only">EN</span>
+                </button>
+                <button onclick="toggleCart()" class="ripple-btn bg-kb-accent text-black dark:text-black rounded-full px-5 py-2.5 text-sm font-black shadow-[0_4px_15px_rgba(212,175,55,0.4)] hover:scale-105 transition flex items-center gap-2 border border-kb-accent">
+                    <span class="text-lg">🛎️</span>
+                    <span class="en-only">Order</span><span class="ar-only">الطلب</span>
+                    <span class="bg-black/20 rounded-full w-5 h-5 flex items-center justify-center text-xs font-black text-white" id="navCount">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Working Search Bar -->
+        <div id="searchBar" class="overflow-hidden" style="max-height:0; transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1);">
+            <div class="glass-strong mx-auto max-w-5xl mt-2 !rounded-2xl px-5 py-3 flex items-center gap-3 border border-kb-accent/30">
+                <span class="opacity-50">🔍</span>
+                <input id="searchInput" type="text" oninput="searchMenu(this.value)"
+                    class="search-input flex-grow bg-transparent text-sm font-medium placeholder-current placeholder-opacity-40 border border-transparent rounded-xl px-3 py-1.5 transition"
+                    placeholder="Search biryani, karahi, halwa... / ابحث عن برياني، كراهي، حلاوة...">
+                <button onclick="clearSearch()" class="text-xs opacity-50 hover:opacity-100 font-bold transition">✕</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════ CART OVERLAY & DRAWER ══════ -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/60 z-[70] hidden backdrop-blur-md" onclick="toggleCart()"></div>
+    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full md:w-[420px] glass-strong z-[80] transform translate-x-full flex flex-col border-l border-kb-accent/30 shadow-2xl transition-transform duration-500 !rounded-none">
+        
+        <div class="px-6 py-6 border-b border-kb-accent/20 flex items-center justify-between bg-black/5 dark:bg-black/20">
+            <div>
+                <h2 class="font-black text-2xl tracking-wide en-only text-kb-accent" style="font-family:'Playfair Display',serif;">Your Order</h2>
+                <h2 class="font-black text-2xl ar-only text-kb-accent">طلبك</h2>
+                <p class="text-xs opacity-60 mt-1 en-only">Takeaway · Hara Branch</p>
+                <p class="text-xs opacity-60 mt-1 ar-only">استلام · فرع حلة</p>
+            </div>
+            <button onclick="toggleCart()" class="w-10 h-10 glass !rounded-full flex items-center justify-center hover:text-kb-accent font-bold transition text-lg">✕</button>
+        </div>
+
+        <div id="orderTracker" class="hidden px-6 py-4 bg-kb-accent/10 border-b border-kb-accent/20 shadow-inner">
+            <div class="flex items-center justify-between text-xs">
+                <div class="tracker-step flex flex-col items-center gap-1.5 text-kb-accent font-black">
+                    <span class="text-xl">📜</span><span class="en-only">Reserved</span><span class="ar-only">محجوز</span>
+                </div>
+                <div class="flex-1 h-px bg-kb-accent/40 mx-2"></div>
+                <div class="tracker-step flex flex-col items-center gap-1.5 opacity-40 font-bold">
+                    <span class="text-xl">🔥</span><span class="en-only">Cooking</span><span class="ar-only">يُطبخ</span>
+                </div>
+                <div class="flex-1 h-px bg-black/10 dark:bg-white/10 mx-2"></div>
+                <div class="tracker-step flex flex-col items-center gap-1.5 opacity-40 font-bold">
+                    <span class="text-xl">🥡</span><span class="en-only">Ready</span><span class="ar-only">جاهز</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="cartItems" class="flex-grow overflow-y-auto no-scrollbar px-6 py-5 space-y-3">
+            <div class="flex flex-col items-center justify-center h-full opacity-30 text-center gap-4">
+                <span class="text-6xl grayscale">🥘</span>
+                <p class="text-base font-bold en-only">Your feast awaits.<br>Add some delicious dishes.</p>
+                <p class="text-base font-bold ar-only">وليمتك في انتظارك.<br>أضف أطباقنا اللذيذة.</p>
+            </div>
+        </div>
+
+        <div class="px-6 pb-3">
+            <button onclick="toggleNotes()" class="text-sm text-kb-accent font-bold flex items-center gap-2 hover:opacity-80 transition bg-kb-accent/10 px-4 py-2 rounded-xl w-full justify-center border border-kb-accent/20">
+                <span id="notesIcon">＋</span>
+                <span class="en-only">Add Chef Instructions</span><span class="ar-only">إضافة ملاحظات للشيف</span>
+            </button>
+            <div id="notesBox" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease">
+                <textarea id="specialNotes" rows="2" placeholder="E.g. Extra spicy, less oil... / مثال: زيادة بهارات، زيت أقل..."
+                    class="w-full mt-3 text-sm bg-black/5 dark:bg-black/30 border border-kb-accent/30 rounded-xl p-3 resize-none focus:outline-none focus:border-kb-accent transition placeholder-opacity-50"></textarea>
+            </div>
+        </div>
+
+        <div class="px-6 py-6 border-t border-kb-accent/20 space-y-4 bg-gradient-to-t from-black/5 to-transparent dark:from-black/40">
+            <div class="flex gap-2">
+                <input id="promoInput" type="text" placeholder="Promo Code / كود خصم"
+                    class="flex-grow text-sm bg-white/50 dark:bg-black/40 border border-kb-accent/30 rounded-xl px-4 py-2.5 focus:outline-none focus:border-kb-accent transition placeholder-opacity-50 font-bold">
+                <button onclick="applyPromo()" class="bg-kb-dark text-kb-accent dark:bg-kb-accent dark:text-black rounded-xl px-5 py-2.5 text-xs font-black hover:scale-105 transition shadow-lg border border-kb-accent/50">
+                    <span class="en-only">Apply</span><span class="ar-only">تطبيق</span>
+                </button>
+            </div>
+            <div id="promoMsg" class="text-xs font-bold hidden"></div>
+
+            <div class="flex justify-between items-end pt-2">
+                <div>
+                    <span class="font-black text-lg en-only opacity-60 uppercase tracking-widest text-xs block mb-1">Subtotal</span>
+                    <span class="font-black text-lg ar-only opacity-60 uppercase tracking-widest text-xs block mb-1">المجموع</span>
+                    <span id="originalTotal" class="text-sm line-through opacity-40 hidden block"></span>
+                </div>
+                <div class="text-right rtl:text-left">
+                    <span class="font-black text-3xl text-kb-accent" style="font-family:'Playfair Display',serif;"><span id="cartTotal">0</span> SAR</span>
+                </div>
+            </div>
+
+            <button onclick="checkoutWhatsApp()" class="ripple-btn w-full bg-[#d4af37] text-black py-4 rounded-2xl font-black shadow-[0_8px_32px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 hover:scale-[1.02] hover:shadow-[0_12px_40px_rgba(212,175,55,0.6)] transition text-base border border-yellow-200">
+                <svg class="w-5 h-5 fill-black" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                <span class="en-only">Send Order via WhatsApp</span><span class="ar-only">تأكيد الطلب عبر الواتساب</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ══════ UPSELL MODAL ══════ -->
+    <div id="upsellModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md" onclick="closeUpsell()"></div>
+        <div class="glass-strong w-full max-w-sm relative z-10 !rounded-[2rem] overflow-hidden border-2 border-kb-accent modal-enter shadow-[0_0_50px_rgba(212,175,55,0.3)]">
+            <button onclick="closeUpsell()" class="absolute top-4 end-4 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-kb-accent hover:text-black z-20 text-sm font-bold transition">✕</button>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&auto=format&fit=crop&q=80" class="w-full h-64 object-cover" alt="Matka Gosht">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-4 start-5">
+                    <span class="bg-gradient-to-r from-yellow-600 to-yellow-400 text-black text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
+                        <span class="en-only">🔥 Authentic Taste</span><span class="ar-only">🔥 طعم أصيل</span>
+                    </span>
+                </div>
+            </div>
+            <div class="p-7 text-center bg-black/40">
+                <h3 class="font-black text-2xl mb-3 text-kb-accent en-only" style="font-family:'Playfair Display',serif;">Slow-Cooked Matka Gosht</h3>
+                <h3 class="font-black text-2xl mb-3 text-kb-accent ar-only">ماتكا گوشت الفخاري</h3>
+                <p class="text-sm opacity-80 mb-6 en-only">Indulge in rich flavors where tender meat is slow-cooked with fragrant spices in a traditional clay pot.</p>
+                <p class="text-sm opacity-80 mb-6 ar-only">يُطهى اللحم الطري ببطء مع التوابل العطرية في وعاء فخاري تقليدي.</p>
+                <div class="flex gap-3">
+                    <button onclick="closeUpsell()" class="flex-1 border border-white/20 rounded-xl py-3 text-sm font-bold opacity-60 hover:opacity-100 hover:bg-white/10 transition">
+                        <span class="en-only">Skip</span><span class="ar-only">تخطي</span>
+                    </button>
+                    <button onclick="addUpsellItem()" class="ripple-btn flex-[2] bg-gradient-to-r from-yellow-600 to-yellow-400 text-black rounded-xl py-3 text-sm font-black hover:scale-105 transition shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                        <span class="en-only">Add — 38 SAR</span><span class="ar-only">أضف — ٣٨ ر.س</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════ ITEM DETAIL MODAL ══════ -->
+    <div id="itemModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md" onclick="closeItemModal()"></div>
+        <div id="itemModalContent" class="glass-strong w-full max-w-sm relative z-10 !rounded-[2rem] overflow-hidden border border-kb-accent/40 modal-enter shadow-2xl"></div>
+    </div>
+
+    <!-- ══════ REVIEW MODAL ══════ -->
+    <div id="reviewModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md" onclick="toggleReviewModal()"></div>
+        <div class="glass-strong w-full max-w-md p-8 relative z-10 !rounded-[2rem] border border-kb-accent/40 modal-enter shadow-2xl bg-black/40">
+            <button onclick="toggleReviewModal()" class="absolute top-5 end-5 opacity-50 hover:opacity-100 hover:text-kb-accent text-xl font-bold transition">✕</button>
+            <h3 class="font-black text-3xl mb-2 en-only text-kb-accent" style="font-family:'Playfair Display',serif;">Rate Karachi Biryani</h3>
+            <h3 class="font-black text-3xl mb-2 ar-only text-kb-accent">قيّم كراشي برياني</h3>
+            <p class="text-sm opacity-60 mb-6 en-only">Did our authentic spices hit the spot?</p>
+            <p class="text-sm opacity-60 mb-6 ar-only">هل نالت بهاراتنا الأصلية إعجابك؟</p>
+            
+            <div id="starRow" class="flex justify-center gap-3 mb-8 text-5xl">
+                <button onclick="setRating(1)" class="hover:scale-110 transition cursor-pointer text-kb-accent drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">★</button>
+                <button onclick="setRating(2)" class="hover:scale-110 transition cursor-pointer text-kb-accent drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">★</button>
+                <button onclick="setRating(3)" class="hover:scale-110 transition cursor-pointer text-kb-accent drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">★</button>
+                <button onclick="setRating(4)" class="hover:scale-110 transition cursor-pointer text-kb-accent drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">★</button>
+                <button onclick="setRating(5)" class="hover:scale-110 transition cursor-pointer text-kb-accent drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]">★</button>
+            </div>
+            
+            <input id="revName" type="text" placeholder="Your name / اسمك"
+                class="w-full text-sm bg-white/10 border border-white/20 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:border-kb-accent transition placeholder-white/40 font-bold">
+            <textarea id="revText" rows="3" placeholder="Tell us about the flavors... / أخبرنا عن النكهات..."
+                class="w-full text-sm bg-white/10 border border-white/20 rounded-xl px-4 py-3 mb-6 focus:outline-none focus:border-kb-accent resize-none transition placeholder-white/40 font-bold"></textarea>
+            
+            <button onclick="submitReview()" class="ripple-btn w-full bg-kb-accent text-black py-4 rounded-xl font-black shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:scale-105 transition text-base">
+                <span class="en-only">Post Review</span><span class="ar-only">نشر التقييم</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ══════ HERO ══════ -->
+    <header class="relative pt-40 pb-16 px-4 text-center z-10">
+        <div class="glass gold-border inline-flex items-center gap-2 px-6 py-2.5 !rounded-full mb-8 reveal shadow-2xl bg-black/20">
+            <span class="text-kb-accent text-lg leading-none">🥘</span>
+            <span class="text-kb-accent text-xs font-black uppercase tracking-[0.3em] en-only">Authentic Taste of Karachi</span>
+            <span class="text-kb-accent text-xs font-black uppercase tracking-[0.2em] ar-only">طعم كراتشي الأصيل</span>
+        </div>
+
+        <h1 class="hero-title font-black mb-6 leading-[1.1] tracking-tight reveal drop-shadow-2xl" style="font-family:'Playfair Display',serif; font-size:clamp(3.5rem,10vw,6rem);">
+            <span class="en-only">Karachi <br><em class="not-italic text-kb-accent">Biryani.</em></span>
+            <span class="ar-only">كراشي <br><em class="not-italic text-kb-accent">برياني.</em></span>
+        </h1>
+
+        <p class="text-lg opacity-80 max-w-lg mx-auto leading-relaxed mb-12 reveal font-medium">
+            <span class="en-only">Born in the heart of Hara. Elevated dining. Order your premium takeaway directly.</span>
+            <span class="ar-only">ولد في قلب حلة. ارتقى بمفهوم الطعام. اطلب وجبتك للاستلام مباشرة.</span>
+        </p>
+
+        <!-- Stats row -->
+        <div class="flex flex-wrap justify-center gap-5 mb-12 reveal">
+            <div class="glass gold-border !rounded-3xl px-8 py-5 text-center bg-black/10">
+                <p class="font-black text-3xl text-kb-accent stat-num">4.1</p>
+                <p class="text-xs opacity-60 mt-1 uppercase tracking-widest font-bold en-only">Stars</p>
+                <p class="text-xs opacity-60 mt-1 uppercase tracking-widest font-bold ar-only">التقييم</p>
+            </div>
+            <div class="glass gold-border !rounded-3xl px-8 py-5 text-center bg-black/10">
+                <p class="font-black text-3xl text-kb-accent stat-num">~25<span class="text-lg">m</span></p>
+                <p class="text-xs opacity-60 mt-1 uppercase tracking-widest font-bold en-only">Prep Time</p>
+                <p class="text-xs opacity-60 mt-1 uppercase tracking-widest font-bold ar-only">وقت التحضير</p>
+            </div>
+            <div class="glass gold-border !rounded-3xl px-8 py-5 text-center bg-black/10">
+                <p class="font-black text-3xl text-kb-accent stat-num">0<span class="text-lg">%</span></p>
+                <p class="text-xs opacity-60 mt-1 uppercase tracking-widest font-bold en-only">App Fees</p>
+                <p class="text-xs opacity-60 mt-1 uppercase tracking-widest font-bold ar-only">رسوم تطبيقات</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════ MENU ANCHOR ══════ -->
+    <div id="menuAnchor" class="-mt-10 pt-10"></div>
+
+    <!-- ══════ MENU ══════ -->
+    <section class="px-4 max-w-5xl mx-auto relative z-10 min-h-screen">
+
+        <!-- Filter tabs -->
+        <div class="sticky top-[80px] z-30 py-4">
+            <div class="glass gold-border !rounded-full inline-flex p-2 gap-1.5 shadow-2xl mx-auto block w-fit bg-black/40 backdrop-blur-xl">
+                <button onclick="filterMenu('all')" id="tab-all" class="menu-tab tab-active px-6 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition">
+                    <span class="en-only">All</span><span class="ar-only">الكل</span>
+                </button>
+                <button onclick="filterMenu('biryani')" id="tab-biryani" class="menu-tab opacity-60 hover:opacity-100 px-6 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition">
+                    <span class="en-only">Biryani</span><span class="ar-only">برياني</span>
+                </button>
+                <button onclick="filterMenu('curry')" id="tab-curry" class="menu-tab opacity-60 hover:opacity-100 px-6 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition">
+                    <span class="en-only">Curries & Karahi</span><span class="ar-only">إيدام وكراهي</span>
+                </button>
+                <button onclick="filterMenu('sides')" id="tab-sides" class="menu-tab opacity-60 hover:opacity-100 px-6 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition">
+                    <span class="en-only">Sides & Desserts</span><span class="ar-only">جانبية وحلويات</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="noResults" class="hidden text-center py-20 opacity-40">
+            <p class="text-5xl mb-4 grayscale">🍽️</p>
+            <p class="font-bold text-lg en-only">Nothing found. Try another search.</p>
+            <p class="font-bold text-lg ar-only">لم نجد شيئاً. جرّب بحثاً آخر.</p>
+        </div>
+
+        <!-- ── SIGNATURES ── -->
+        <div class="mb-10 mt-6 reveal" id="sigSection">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="text-kb-accent text-2xl">👑</span>
+                <h3 class="font-black text-2xl en-only" style="font-family:'Playfair Display',serif;">Signature Dishes</h3>
+                <h3 class="font-black text-2xl ar-only text-kb-accent">أطباقنا المميزة</h3>
+                <div class="flex-1 h-px bg-gradient-to-r from-kb-accent/50 to-transparent ms-4"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- White Mutton Biryani -->
+                <div class="menu-card menu-item glass gold-border !rounded-[2rem] p-6 flex flex-col sm:flex-row gap-6 bg-black/20" data-category="biryani"
+                    data-name-en="White Mutton Biryani" data-name-ar="برياني غنم أبيض"
+                    data-desc-en="Our famous signature. Tender mutton pieces tossed with fragrant rice and authentic spices that make for a delightful feast." data-desc-ar="طبقنا المميز الشهير. قطع لحم ضأن طرية مع أرز عطري وتوابل أصلية لوليمة رائعة."
+                    data-price="39" data-img="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&auto=format&fit=crop"
+                    data-tags="spicy" onclick="openItemModal(this)">
+                    <div class="relative shrink-0 sm:w-32 sm:h-32 w-full h-48">
+                        <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=300&auto=format&fit=crop" class="w-full h-full rounded-2xl object-cover shadow-[0_10px_20px_rgba(0,0,0,0.5)] border border-kb-accent/30" alt="Biryani" loading="lazy">
+                        <span class="absolute -top-3 -start-3 bg-gradient-to-br from-yellow-400 to-yellow-600 text-black text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">Famous</span>
+                    </div>
+                    <div class="flex-grow flex flex-col justify-center">
+                        <h4 class="font-black text-lg mb-1.5 en-only" style="font-family:'Playfair Display',serif;">White Mutton Biryani</h4>
+                        <h4 class="font-black text-lg mb-1.5 ar-only">برياني غنم أبيض</h4>
+                        <p class="text-xs opacity-70 line-clamp-2 leading-relaxed mb-3 en-only">Scrumptious mutton pieces tossed with fragrant rice.</p>
+                        <p class="text-xs opacity-70 line-clamp-2 leading-relaxed mb-3 ar-only">قطع ضأن شهية مع أرز عطري.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="spicy-tag">🌶️ Medium Spicy</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="font-black text-kb-accent text-xl">39 SAR</span>
+                            <button onclick="event.stopPropagation(); quickAdd('White Mutton Biryani','برياني غنم أبيض',39,this)"
+                                class="ripple-btn bg-kb-accent text-black px-5 py-2 rounded-full text-xs font-black hover:scale-105 transition shadow-[0_4px_15px_rgba(212,175,55,0.3)]">
+                                <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nehari -->
+                <div class="menu-card menu-item glass gold-border !rounded-[2rem] p-6 flex flex-col sm:flex-row gap-6 bg-black/20" data-category="curry"
+                    data-name-en="Slow-Cooked Nehari" data-name-ar="نهاري مطهو ببطء"
+                    data-desc-en="Traditionally made of large shank pieces and bone marrow, this slow-cooked stew will leave you wanting more." data-desc-ar="يُصنع تقليدياً من قطع لحم كبيرة ونخاع العظم، هذا الإيدام المطهو ببطء سيجعلك تطلب المزيد."
+                    data-price="37" data-img="https://images.unsplash.com/photo-1539755530862-00f623c00f52?w=400&auto=format&fit=crop"
+                    data-tags="spicy" onclick="openItemModal(this)">
+                    <div class="relative shrink-0 sm:w-32 sm:h-32 w-full h-48">
+                        <img src="https://images.unsplash.com/photo-1539755530862-00f623c00f52?w=300&auto=format&fit=crop" class="w-full h-full rounded-2xl object-cover shadow-[0_10px_20px_rgba(0,0,0,0.5)] border border-kb-accent/30" alt="Nehari" loading="lazy">
+                    </div>
+                    <div class="flex-grow flex flex-col justify-center">
+                        <h4 class="font-black text-lg mb-1.5 en-only" style="font-family:'Playfair Display',serif;">Slow-Cooked Nehari</h4>
+                        <h4 class="font-black text-lg mb-1.5 ar-only">نهاري مطهو ببطء</h4>
+                        <p class="text-xs opacity-70 line-clamp-2 leading-relaxed mb-3 en-only">Shank pieces and bone marrow stew.</p>
+                        <p class="text-xs opacity-70 line-clamp-2 leading-relaxed mb-3 ar-only">إيدام لحم مع نخاع العظم.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="spicy-tag">🌶️ Spicy</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="font-black text-kb-accent text-xl">37 SAR</span>
+                            <button onclick="event.stopPropagation(); quickAdd('Slow-Cooked Nehari','نهاري مطهو ببطء',37,this)"
+                                class="ripple-btn bg-kb-accent text-black px-5 py-2 rounded-full text-xs font-black hover:scale-105 transition shadow-[0_4px_15px_rgba(212,175,55,0.3)]">
+                                <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── FULL MENU ── -->
+        <div class="mb-6 mt-12 reveal">
+            <h3 class="font-black text-xl opacity-80 mb-4 tracking-widest uppercase text-kb-accent en-only border-b border-kb-accent/20 pb-2 inline-block">The Classics</h3>
+            <h3 class="font-black text-xl opacity-80 mb-4 tracking-widest text-kb-accent ar-only border-b border-kb-accent/20 pb-2 inline-block">القائمة الكلاسيكية</h3>
+        </div>
+        
+        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
+
+            <!-- Chicken Biryani -->
+            <div class="menu-card menu-item glass !rounded-[1.5rem] p-4 flex items-center gap-5 hover:border-kb-accent/50" data-category="biryani"
+                data-name-en="Classic Chicken Biryani" data-name-ar="دجاج برياني كلاسيك"
+                data-desc-en="Chicken prepared in traditional Pakistani-style. Perfectly spiced." data-desc-ar="دجاج محضر على الطريقة الباكستانية التقليدية. متبل بامتياز."
+                data-price="16" data-img="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&auto=format&fit=crop"
+                data-tags="spicy" onclick="openItemModal(this)">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&auto=format&fit=crop" class="w-24 h-24 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0" loading="lazy" alt="Chicken Biryani">
+                <div class="flex-grow">
+                    <h4 class="font-bold text-base mb-1 en-only">Classic Chicken Biryani</h4>
+                    <h4 class="font-bold text-base mb-1 ar-only">دجاج برياني كلاسيك</h4>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-black text-kb-accent text-lg">16 SAR</span>
+                        <button onclick="event.stopPropagation(); quickAdd('Classic Chicken Biryani','دجاج برياني كلاسيك',16,this)"
+                            class="glass !rounded-full px-4 py-2 text-xs font-bold hover:bg-kb-accent hover:text-black transition border-kb-accent/30 text-kb-accent">
+                            <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beef Pulao -->
+            <div class="menu-card menu-item glass !rounded-[1.5rem] p-4 flex items-center gap-5 hover:border-kb-accent/50" data-category="biryani"
+                data-name-en="Beef Pulao" data-name-ar="بيلاو لحم"
+                data-desc-en="Authentic beef pulao with a hearty touch and tender meat chunks." data-desc-ar="بيلاو لحم أصيل مع قطع لحم طرية وغنية بالنكهة."
+                data-price="22" data-img="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&auto=format&fit=crop"
+                data-tags="" onclick="openItemModal(this)">
+                <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=200&auto=format&fit=crop" class="w-24 h-24 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0" loading="lazy" alt="Beef Pulao">
+                <div class="flex-grow">
+                    <h4 class="font-bold text-base mb-1 en-only">Beef Pulao</h4>
+                    <h4 class="font-bold text-base mb-1 ar-only">بيلاو لحم</h4>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-black text-kb-accent text-lg">22 SAR</span>
+                        <button onclick="event.stopPropagation(); quickAdd('Beef Pulao','بيلاو لحم',22,this)"
+                            class="glass !rounded-full px-4 py-2 text-xs font-bold hover:bg-kb-accent hover:text-black transition border-kb-accent/30 text-kb-accent">
+                            <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chicken Achari Karahi -->
+            <div class="menu-card menu-item glass !rounded-[1.5rem] p-4 flex items-center gap-5 hover:border-kb-accent/50" data-category="curry"
+                data-name-en="Chicken Achari Karahi" data-name-ar="دجاج كراهي أتشاري"
+                data-desc-en="Rich, tangy achari flavor with perfectly cooked chicken and well-balanced spices." data-desc-ar="نكهة الأتشاري الغنية والمنعشة مع دجاج مطبوخ بامتياز وبهارات متوازنة."
+                data-price="34" data-img="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&auto=format&fit=crop"
+                data-tags="spicy" onclick="openItemModal(this)">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=200&auto=format&fit=crop" class="w-24 h-24 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0" loading="lazy" alt="Chicken Karahi">
+                <div class="flex-grow">
+                    <h4 class="font-bold text-base mb-1 en-only">Chicken Achari Karahi</h4>
+                    <h4 class="font-bold text-base mb-1 ar-only">دجاج كراهي أتشاري</h4>
+                    <div class="flex gap-1.5 mb-2"><span class="spicy-tag">🌶️ Tangy & Spicy</span></div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-kb-accent text-lg">34 SAR</span>
+                        <button onclick="event.stopPropagation(); quickAdd('Chicken Achari Karahi','كراهي أتشاري',34,this)"
+                            class="glass !rounded-full px-4 py-2 text-xs font-bold hover:bg-kb-accent hover:text-black transition border-kb-accent/30 text-kb-accent">
+                            <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alu Naan -->
+            <div class="menu-card menu-item glass !rounded-[1.5rem] p-4 flex items-center gap-5 hover:border-kb-accent/50" data-category="sides"
+                data-name-en="Alu Naan" data-name-ar="ألو نان"
+                data-desc-en="Freshly baked tandoori bread stuffed with spiced potatoes. A customer favorite." data-desc-ar="خبز تندوري طازج محشو بالبطاطس المتبلة. المفضل لدى الزبائن."
+                data-price="5" data-img="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=400&auto=format&fit=crop"
+                data-tags="gluten" onclick="openItemModal(this)">
+                <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=200&auto=format&fit=crop" class="w-24 h-24 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0" loading="lazy" alt="Alu Naan">
+                <div class="flex-grow">
+                    <h4 class="font-bold text-base mb-1 en-only">Alu Naan</h4>
+                    <h4 class="font-bold text-base mb-1 ar-only">ألو نان</h4>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-black text-kb-accent text-lg">5 SAR</span>
+                        <button onclick="event.stopPropagation(); quickAdd('Alu Naan','ألو نان',5,this)"
+                            class="glass !rounded-full px-4 py-2 text-xs font-bold hover:bg-kb-accent hover:text-black transition border-kb-accent/30 text-kb-accent">
+                            <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Almond Halwa -->
+            <div class="menu-card menu-item glass !rounded-[1.5rem] p-4 flex items-center gap-5 hover:border-kb-accent/50" data-category="sides"
+                data-name-en="Almond Halwa" data-name-ar="حلاوة اللوز"
+                data-desc-en="A rich, traditional sweet dish made with ground almonds, ghee, and sugar." data-desc-ar="حلوى تقليدية غنية مصنوعة من اللوز المطحون، السمن، والسكر."
+                data-price="12" data-img="https://images.unsplash.com/photo-1632225338043-4cb5eb2dbff4?w=400&auto=format&fit=crop"
+                data-tags="dairy nuts" onclick="openItemModal(this)">
+                <img src="https://images.unsplash.com/photo-1632225338043-4cb5eb2dbff4?w=200&auto=format&fit=crop" class="w-24 h-24 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0" loading="lazy" alt="Almond Halwa">
+                <div class="flex-grow">
+                    <h4 class="font-bold text-base mb-1 en-only">Almond Halwa</h4>
+                    <h4 class="font-bold text-base mb-1 ar-only">حلاوة اللوز</h4>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-black text-kb-accent text-lg">12 SAR</span>
+                        <button onclick="event.stopPropagation(); quickAdd('Almond Halwa','حلاوة اللوز',12,this)"
+                            class="glass !rounded-full px-4 py-2 text-xs font-bold hover:bg-kb-accent hover:text-black transition border-kb-accent/30 text-kb-accent">
+                            <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zarda -->
+            <div class="menu-card menu-item glass !rounded-[1.5rem] p-4 flex items-center gap-5 hover:border-kb-accent/50" data-category="sides"
+                data-name-en="Zarda (Sweet Rice)" data-name-ar="زردة (أرز حلو)"
+                data-desc-en="Traditional sweet rice cooked with food coloring, milk, and sugar, flavored with cardamoms and raisins." data-desc-ar="أرز حلو تقليدي مطبوخ بالحليب والسكر، ومنكّه بالهيل والزبيب."
+                data-price="10" data-img="https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=400&auto=format&fit=crop"
+                data-tags="nuts" onclick="openItemModal(this)">
+                <img src="https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=200&auto=format&fit=crop" class="w-24 h-24 rounded-2xl object-cover shadow-lg border border-white/10 shrink-0" loading="lazy" alt="Zarda">
+                <div class="flex-grow">
+                    <h4 class="font-bold text-base mb-1 en-only">Zarda (Sweet Rice)</h4>
+                    <h4 class="font-bold text-base mb-1 ar-only">زردة (أرز حلو)</h4>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-black text-kb-accent text-lg">10 SAR</span>
+                        <button onclick="event.stopPropagation(); quickAdd('Zarda (Sweet Rice)','زردة',10,this)"
+                            class="glass !rounded-full px-4 py-2 text-xs font-bold hover:bg-kb-accent hover:text-black transition border-kb-accent/30 text-kb-accent">
+                            <span class="en-only">+ Add</span><span class="ar-only">+ أضف</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════ FAMILY COMBO BANNER ══════ -->
+    <section class="px-4 max-w-5xl mx-auto mb-16 z-10 relative reveal">
+        <div class="glass gold-border !rounded-[2rem] p-6 md:p-10 flex flex-col md:flex-row items-center gap-8 overflow-hidden relative bg-black/30">
+            <div class="absolute inset-0 bg-gradient-to-br from-kb-accent/10 to-transparent pointer-events-none"></div>
+            <div class="relative flex-grow text-center md:text-start rtl:md:text-end">
+                <span class="text-xs font-black uppercase tracking-widest text-kb-accent en-only block mb-2">Weekend Special</span>
+                <span class="text-xs font-black uppercase tracking-widest text-kb-accent ar-only block mb-2">عرض نهاية الأسبوع</span>
+                <h3 class="font-black text-3xl mb-3 text-white en-only" style="font-family:'Playfair Display',serif;">Chicken Biryani Family Pack</h3>
+                <h3 class="font-black text-3xl mb-3 text-white ar-only">باقة برياني دجاج العائلية</h3>
+                <p class="text-sm opacity-80 mb-5 en-only">Perfect for sharing. Serving 4-5 guests with raita and salad included.</p>
+                <p class="text-sm opacity-80 mb-5 ar-only">مثالية للمشاركة. تكفي ٤-٥ أشخاص، مع سلطة ورايتا.</p>
+                <div class="flex items-center gap-4 justify-center md:justify-start rtl:md:justify-end">
+                    <span class="text-3xl font-black text-kb-accent">60 SAR</span>
+                    <button onclick="quickAdd('Chicken Biryani Family Pack','باقة العائلة',60,this)"
+                        class="ripple-btn shrink-0 bg-kb-accent text-black px-6 py-3 rounded-full font-black shadow-[0_4px_15px_rgba(212,175,55,0.4)] hover:scale-105 transition text-sm">
+                        <span class="en-only">Add to Feast</span>
+                        <span class="ar-only">أضف للوليمة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════ REVIEWS ══════ -->
+    <section class="py-16 max-w-full overflow-hidden relative z-10 bg-black/20 border-y border-kb-accent/20">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+            <div>
+                <h2 class="font-black text-4xl mb-2 en-only text-kb-accent" style="font-family:'Playfair Display',serif;">Customer Reviews</h2>
+                <h2 class="font-black text-4xl mb-2 ar-only text-kb-accent">آراء العملاء</h2>
+                <div class="flex items-center gap-3">
+                    <span class="text-kb-accent tracking-wider text-xl">★★★★★</span>
+                    <span class="font-black text-lg">4.1</span>
+                    <span class="text-sm opacity-60 font-medium en-only">from Google Maps</span>
+                    <span class="text-sm opacity-60 font-medium ar-only">من خرائط جوجل</span>
+                </div>
+            </div>
+            <button onclick="toggleReviewModal()" class="glass !rounded-full px-6 py-3 font-bold text-sm hover:bg-kb-accent hover:text-black transition border border-kb-accent/50 flex items-center gap-2 shrink-0 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                <span class="">✎</span>
+                <span class="en-only">Write a Review</span><span class="ar-only">كتابة رأي</span>
+            </button>
+        </div>
+        <div class="marquee-wrap py-4">
+            <div id="reviewTrack" class="marquee-track"></div>
+        </div>
+    </section>
+
+    <!-- ══════ FOOTER ══════ -->
+    <footer class="px-4 pt-10 pb-36 relative z-10">
+        <div class="glass gold-border !rounded-[2.5rem] max-w-5xl mx-auto p-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-black/40">
+            <div>
+                <button onclick="scrollToTop()" class="flex items-center gap-3 mb-8 hover:opacity-80 transition">
+                    <div class="w-12 h-12 rounded-full border-2 border-kb-accent flex items-center justify-center bg-kb-dark">
+                        <span class="text-kb-accent font-black text-xl" style="font-family:'Playfair Display',serif;">K</span>
+                    </div>
+                    <div class="text-start rtl:text-end leading-none">
+                        <span class="font-black tracking-widest text-2xl en-only block text-kb-accent" style="font-family:'Playfair Display',serif;">KARACHI</span>
+                        <span class="font-bold text-[11px] tracking-[0.3em] uppercase en-only block mt-1 opacity-70">Biryani</span>
+                        <span class="font-black text-2xl ar-only block text-kb-accent">كراشي برياني</span>
+                    </div>
+                </button>
+                <div class="grid grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-widest text-kb-accent mb-3 en-only">Location & Hours</h4>
+                        <h4 class="text-xs font-black uppercase tracking-widest text-kb-accent mb-3 ar-only">الموقع وأوقات العمل</h4>
+                        <p class="text-sm font-medium leading-relaxed opacity-80 en-only mb-2">Samihah Street, Al Wizarat<br>(Hara), Riyadh 12626</p>
+                        <p class="text-sm font-medium leading-relaxed opacity-80 ar-only mb-2">شارع سميحة، حي الوزارات<br>(حلة)، الرياض 12626</p>
+                        <p class="text-sm font-medium leading-loose opacity-80 en-only">11:00 AM – 2:00 AM</p>
+                        <p class="text-sm font-medium leading-loose opacity-80 ar-only">١١:٠٠ ص – ٢:٠٠ ص</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-widest text-kb-accent mb-3 en-only">Contact</h4>
+                        <h4 class="text-xs font-black uppercase tracking-widest text-kb-accent mb-3 ar-only">تواصل معنا</h4>
+                        <p class="text-sm font-medium leading-loose opacity-80">
+                            <span dir="ltr" class="block">📞 +966 50 000 0000</span>
+                            <a href="#" class="hover:text-kb-accent transition">@KarachiBiryani</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="h-72 rounded-[2rem] overflow-hidden border-2 border-kb-accent/30 shadow-[0_0_30px_rgba(0,0,0,0.5)] p-1.5 bg-white/5 backdrop-blur-md">
+                <iframe src="https://maps.google.com/maps?q=Al%20Wizarat%2C%20Riyadh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-[1.5rem] opacity-90 dark:opacity-70 transition-opacity filter sepia-[0.3]"></iframe>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══════ FLOATING CART CTA ══════ -->
+    <div class="fixed bottom-6 inset-x-5 md:inset-x-auto md:end-6 md:start-auto z-40">
+        <button onclick="toggleCart()" class="ripple-btn w-full md:w-auto glass-strong !bg-kb-accent text-black !rounded-full px-8 py-5 shadow-[0_10px_40px_rgba(212,175,55,0.4)] font-black flex items-center justify-between gap-8 hover:scale-[1.02] transition border border-yellow-200 text-lg">
+            <span class="flex items-center gap-3">
+                <span class="text-2xl">🛎️</span>
+                <span class="en-only uppercase tracking-widest text-sm mt-0.5">View Order</span>
+                <span class="ar-only uppercase tracking-widest text-sm mt-0.5">عرض الطلب</span>
+                <span id="floatBadge" class="bg-black text-kb-accent rounded-full w-6 h-6 flex items-center justify-center text-xs font-black hidden shadow-inner" id="floatCount">0</span>
+            </span>
+            <span class="bg-black/10 rounded-full px-4 py-2 text-sm font-black border border-black/10">
+                <span id="floatTotal">0</span> SAR
+            </span>
+        </button>
+    </div>
+
+    <!-- ══════ JS ══════ -->
+    <script>
+    let lang = 'en', dark = true, cart = [], promoApplied = false, selectedRating = 5, searchOpen = false, notesOpen = false, upsellShown = false;
+    const PROMOS = { KHI10: 10, HARA20: 20 };
+
+    const seedReviews = [
+        { name:"Sayed F.", rating:5, enText:"I recently tried the Chicken Achari Karahi. The dish had a rich, tangy flavor with perfectly cooked chicken. Reminded me of true Pakistani karahi.", arText:"جربت دجاج كراهي أتشاري مؤخراً. الطبق كان غنياً بالنكهات والدجاج مطبوخ بامتياز. ذكرني بالكراهي الباكستاني الأصيل.", initial:"S", color:"from-green-600 to-green-400" },
+        { name:"Abdullah M.", rating:5, enText:"One of the best biryani spots in Riyadh. The White Mutton Biryani is incredibly authentic. Highly recommended for Karachi food lovers.", arText:"من أفضل مطاعم البرياني في الرياض. برياني الغنم الأبيض أصلي جداً. أوصي به بشدة لمحبي أكل كراتشي.", initial:"A", color:"from-emerald-600 to-teal-500" },
+        { name:"Zara K.", rating:5, enText:"Enjoyed the biryani, it was completely up to the mark. The Alu Naan is a 10/10! Almond halwa is a great option for a sweet dish.", arText:"استمتعت بالبرياني، كان في المستوى المطلوب تماماً. ألو نان 10/10! حلاوة اللوز خيار ممتاز للتحلية.", initial:"Z", color:"from-rose-600 to-red-500" },
+        { name:"Husnain A.", rating:4, enText:"Perfect if you're looking for a quick biryani fix in Hara. The taste is decent and portions are very fair. Will definitely return.", arText:"مثالي إذا كنت تبحث عن وجبة برياني سريعة في حلة. الطعم جيد والكميات مناسبة جداً. سأعود بالتأكيد.", initial:"H", color:"from-purple-600 to-indigo-500" }
+    ];
+
+    function init() {
+        document.documentElement.classList.add('dark'); 
+        document.getElementById('themeIcon').textContent = '☀️';
+        applyLang();
+        spawnSpices();
+        setRating(5);
+        initScrollReveal();
+        initScrollNav();
+        setTimeout(() => { document.getElementById('pageProgress').style.opacity = '0'; }, 800);
+        setTimeout(() => { if (!upsellShown) { openUpsell(); upsellShown = true; } }, 3500);
+    }
+
+    function initScrollReveal() {
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    function initScrollNav() {
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 60) nav.classList.add('scrolled', 'bg-black/40', 'backdrop-blur-xl');
+            else nav.classList.remove('scrolled', 'bg-black/40', 'backdrop-blur-xl');
+        }, { passive: true });
+    }
+
+    function spawnSpices() {
+        const c = document.getElementById('particleLayer');
+        const items = ['✨','🌶','🍃','🟡','✦'];
+        for (let i = 0; i < 25; i++) {
+            const b = document.createElement('div');
+            b.className = 'bean';
+            b.textContent = items[Math.floor(Math.random() * items.length)];
+            b.style.cssText = `left:${Math.random()*100}vw; animation-duration:${10+Math.random()*15}s; animation-delay:${Math.random()*10}s; font-size:${1+Math.random()*1.5}rem; opacity:0; color: #d4af37;`;
+            c.appendChild(b);
+        }
+    }
+
+    function toggleTheme() {
+        dark = !dark;
+        document.documentElement.classList.toggle('dark', dark);
+        document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+    }
+
+    function toggleLang() {
+        lang = lang === 'en' ? 'ar' : 'en';
+        applyLang();
+    }
+    
+    function applyLang() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        renderCart();
+        renderReviews();
+    }
+
+    function toggleSearch() {
+        searchOpen = !searchOpen;
+        const bar = document.getElementById('searchBar');
+        bar.style.maxHeight = searchOpen ? '90px' : '0';
+        if (searchOpen) { setTimeout(() => document.getElementById('searchInput').focus(), 400); }
+        else { clearSearch(); }
+    }
+    function searchMenu(q) {
+        const val = q.trim().toLowerCase();
+        let visible = 0;
+        document.querySelectorAll('.menu-item').forEach(el => {
+            const en = (el.dataset.nameEn || '').toLowerCase();
+            const ar = (el.dataset.nameAr || '').toLowerCase();
+            const desc = (el.dataset.descEn || '').toLowerCase();
+            const show = !val || en.includes(val) || ar.includes(val) || desc.includes(val);
+            el.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+        });
+        document.getElementById('noResults').classList.toggle('hidden', visible > 0 || val === '');
+        document.getElementById('sigSection').style.display = val ? 'none' : 'block';
+    }
+    function clearSearch() {
+        document.getElementById('searchInput').value = '';
+        searchMenu('');
+        document.getElementById('sigSection').style.display = 'block';
+    }
+
+    function filterMenu(cat) {
+        document.querySelectorAll('.menu-tab').forEach(t => { t.classList.remove('tab-active'); t.classList.add('opacity-60'); });
+        document.getElementById('tab-' + cat).classList.add('tab-active');
+        document.getElementById('tab-' + cat).classList.remove('opacity-60');
+        document.querySelectorAll('.menu-item').forEach(el => {
+            el.style.display = (cat === 'all' || el.dataset.category === cat) ? 'flex' : 'none';
+        });
+        const anchor = document.getElementById('menuAnchor');
+        if (anchor) window.scrollTo({ top: anchor.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+    }
+
+    function openItemModal(el) {
+        const nameEn = el.dataset.nameEn, nameAr = el.dataset.nameAr;
+        const descEn = el.dataset.descEn, descAr = el.dataset.descAr;
+        const price = el.dataset.price, img = el.dataset.img;
+        const tags = el.dataset.tags || '';
+        const tagMap = { 'spicy': '🌶️ Spicy', 'nuts': '🥜 Nuts', 'gluten': '🌾 Gluten', 'dairy': '🥛 Dairy' };
+        const tagPills = tags ? tags.split(' ').map(t => `<span class="${t==='spicy'?'spicy-tag':'allergen-tag'}">${tagMap[t]||t}</span>`).join(' ') : '';
+
+        document.getElementById('itemModalContent').innerHTML = `
+            <button onclick="closeItemModal()" class="absolute top-4 end-4 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center z-20 text-sm font-bold hover:bg-kb-accent hover:text-black transition">✕</button>
+            <div class="relative">
+                <img src="${img}" class="w-full h-60 object-cover" alt="${nameEn}">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+            </div>
+            <div class="p-7 bg-black/40">
+                <div class="flex flex-wrap gap-1.5 mb-3">${tagPills}</div>
+                <h3 class="font-black text-2xl mb-2 en-only text-kb-accent" style="font-family:'Playfair Display',serif;">${nameEn}</h3>
+                <h3 class="font-black text-2xl mb-2 ar-only text-kb-accent">${nameAr}</h3>
+                <p class="text-sm opacity-80 mb-6 leading-relaxed en-only">${descEn}</p>
+                <p class="text-sm opacity-80 mb-6 leading-relaxed ar-only">${descAr}</p>
+                <div class="flex items-center gap-4 pt-2 border-t border-kb-accent/20">
+                    <span class="font-black text-3xl text-white">${price} <span class="text-sm opacity-60">SAR</span></span>
+                    <button onclick="quickAdd('${nameEn}','${nameAr}',${price},this); setTimeout(closeItemModal, 500);"
+                        class="ripple-btn flex-1 bg-kb-accent text-black rounded-xl py-3.5 font-black hover:scale-105 transition shadow-[0_0_15px_rgba(212,175,55,0.3)] text-sm">
+                        <span class="en-only">+ Add to Cart</span><span class="ar-only">+ أضف للطلب</span>
+                    </button>
+                </div>
+            </div>`;
+        const modal = document.getElementById('itemModal');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        document.getElementById('itemModalContent').classList.remove('modal-enter');
+        void document.getElementById('itemModalContent').offsetWidth;
+        document.getElementById('itemModalContent').classList.add('modal-enter');
+    }
+    function closeItemModal() {
+        document.getElementById('itemModal').classList.replace('flex','hidden');
+    }
+
+    function openUpsell() {
+        document.getElementById('upsellModal').classList.replace('hidden','flex');
+    }
+    function closeUpsell() {
+        document.getElementById('upsellModal').classList.replace('flex','hidden');
+    }
+    function addUpsellItem() {
+        quickAdd('Slow-Cooked Matka Gosht','ماتكا گوشت الفخاري',38,document.querySelector('#upsellModal button:last-of-type'));
+        setTimeout(closeUpsell, 500);
+    }
+
+    function toggleReviewModal() {
+        const m = document.getElementById('reviewModal');
+        const hidden = m.classList.contains('hidden');
+        m.classList.toggle('hidden', !hidden); m.classList.toggle('flex', hidden);
+    }
+    function setRating(val) {
+        selectedRating = val;
+        const stars = document.getElementById('starRow').children;
+        for (let i = 0; i < 5; i++) {
+            stars[i].className = `hover:scale-110 transition cursor-pointer ${i < val ? 'text-kb-accent drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]' : 'text-gray-600'}`;
+        }
+    }
+    function getSavedReviews() {
+        try { return JSON.parse(localStorage.getItem('kb_rev_v1') || '[]'); } catch { return []; }
+    }
+    function renderReviews() {
+        const track = document.getElementById('reviewTrack');
+        const all = [...getSavedReviews(), ...seedReviews];
+        let html = '';
+        all.forEach(r => {
+            const stars = '★'.repeat(r.rating) + `<span class="opacity-20">★</span>`.repeat(5 - r.rating);
+            html += `<div class="glass gold-border !rounded-3xl p-6 w-80 shrink-0 bg-black/20">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br ${r.color} flex items-center justify-center text-black font-black text-sm border border-white/20 shadow-lg">${r.initial}</div>
+                        <span class="font-black text-base text-kb-accent">${r.name}</span>
+                    </div>
+                    <span class="text-kb-accent text-sm tracking-wider drop-shadow-md">${stars}</span>
+                </div>
+                <p class="text-sm opacity-80 leading-relaxed font-medium italic en-only">"${r.enText}"</p>
+                <p class="text-sm opacity-80 leading-relaxed font-medium italic ar-only">"${r.arText || r.enText}"</p>
+            </div>`;
+        });
+        track.innerHTML = html + html;
+    }
+    function submitReview() {
+        const name = document.getElementById('revName').value.trim() || (lang === 'en' ? 'Guest' : 'ضيف');
+        const text = document.getElementById('revText').value.trim() || (lang === 'en' ? 'Magnificent experience.' : 'تجربة رائعة جداً.');
+        const rev = { name, rating: selectedRating, enText: text, arText: text, initial: name[0].toUpperCase(), color: 'from-kb-accent to-yellow-300' };
+        const saved = getSavedReviews();
+        saved.unshift(rev);
+        try { localStorage.setItem('kb_rev_v1', JSON.stringify(saved)); } catch {}
+        document.getElementById('revName').value = '';
+        document.getElementById('revText').value = '';
+        setRating(5);
+        toggleReviewModal();
+        renderReviews();
+        toast('👑', lang === 'en' ? 'Review posted. Thank you!' : 'تم نشر التقييم. شكراً!', 'text-kb-accent');
+    }
+
+    function toggleNotes() {
+        notesOpen = !notesOpen;
+        document.getElementById('notesBox').style.maxHeight = notesOpen ? '100px' : '0';
+        document.getElementById('notesIcon').textContent = notesOpen ? '−' : '＋';
+    }
+
+    function applyPromo() {
+        if (promoApplied) { showPromoMsg(lang === 'en' ? 'Code already applied.' : 'الكود مطبّق بالفعل.', false); return; }
+        const code = document.getElementById('promoInput').value.trim().toUpperCase();
+        if (PROMOS[code]) {
+            promoApplied = true;
+            showPromoMsg(lang === 'en' ? `👑 ${PROMOS[code]}% Discount applied!` : `👑 خصم ${PROMOS[code]}% مطبّق!`, true);
+            renderCart();
+        } else {
+            showPromoMsg(lang === 'en' ? 'Invalid code. Try KHI10.' : 'كود غير صحيح. جرّب KHI10.', false);
+        }
+    }
+    function showPromoMsg(msg, ok) {
+        const el = document.getElementById('promoMsg');
+        el.textContent = msg;
+        el.className = `text-xs font-bold mt-2 ${ok ? 'text-kb-accent drop-shadow-md' : 'text-red-400'}`;
+        el.classList.remove('hidden');
+        setTimeout(() => { if (!ok) el.classList.add('hidden'); }, 3000);
+    }
+    function getPromoDiscount(total) {
+        if (!promoApplied) return 0;
+        const code = document.getElementById('promoInput').value.trim().toUpperCase();
+        return Math.round(total * (PROMOS[code] || 0) / 100);
+    }
+
+    function toggleCart() {
+        const drawer = document.getElementById('cartDrawer');
+        const overlay = document.getElementById('cartOverlay');
+        const isOpen = drawer.classList.contains('open');
+        drawer.classList.toggle('open', !isOpen);
+        overlay.classList.toggle('hidden', isOpen);
+    }
+
+    function quickAdd(enName, arName, price, btnEl) {
+        const id = Date.now() + '_' + Math.random().toString(36).substr(2,5);
+        const existing = cart.find(i => i.enName === enName);
+        if (existing) { existing.qty++; }
+        else { cart.push({ id, enName, arName, price, qty: 1 }); }
+        renderCart();
+        toast('👑', lang === 'en' ? `${enName} added` : `تمت إضافة ${arName}`, 'text-kb-accent');
+        if (btnEl) {
+            const orig = btnEl.innerHTML;
+            btnEl.innerHTML = '✓';
+            btnEl.classList.add('bg-black','text-kb-accent','!border-kb-accent');
+            setTimeout(() => { btnEl.innerHTML = orig; btnEl.classList.remove('bg-black','text-kb-accent','!border-kb-accent'); }, 900);
+        }
+    }
+
+    function changeQty(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+        renderCart();
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cartItems');
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const discount = getPromoDiscount(subtotal);
+        const total = subtotal - discount;
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+
+        document.getElementById('navCount').textContent = count;
+        document.getElementById('cartTotal').textContent = total;
+        document.getElementById('floatTotal').textContent = total;
+
+        const badge = document.getElementById('floatBadge');
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+
+        document.getElementById('orderTracker').classList.toggle('hidden', cart.length === 0);
+
+        if (discount > 0) {
+            document.getElementById('originalTotal').textContent = subtotal + ' SAR';
+            document.getElementById('originalTotal').classList.remove('hidden');
+        } else {
+            document.getElementById('originalTotal').classList.add('hidden');
+        }
+
+        if (cart.length === 0) {
+            container.innerHTML = `<div class="flex flex-col items-center justify-center h-full opacity-30 text-center gap-4 py-10"><span class="text-6xl grayscale">🥘</span><p class="text-base font-bold">${lang === 'en' ? 'Your feast awaits.<br>Add some dishes.' : 'وليمتك في انتظارك.<br>أضف بعض الأطباق.'}</p></div>`;
+            return;
+        }
+
+        container.innerHTML = cart.map(item => {
+            const name = lang === 'en' ? item.enName : item.arName;
+            return `<div class="glass gold-border !rounded-2xl p-4 flex items-center gap-3 item-pop bg-black/20">
+                <div class="flex-grow">
+                    <p class="font-black text-sm text-kb-accent">${name}</p>
+                    <p class="text-white font-bold text-sm mt-1">${item.price * item.qty} SAR</p>
+                </div>
+                <div class="flex items-center gap-1.5 bg-black/40 rounded-full px-1 py-1 border border-kb-accent/30">
+                    <button onclick="changeQty('${item.id}',-1)" class="qty-btn text-kb-accent hover:bg-kb-accent/20">−</button>
+                    <span class="font-black text-sm w-4 text-center text-white">${item.qty}</span>
+                    <button onclick="changeQty('${item.id}',1)" class="qty-btn text-kb-accent hover:bg-kb-accent/20">+</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function checkoutWhatsApp() {
+        if (!cart.length) { toast('⚠️', lang === 'en' ? 'Your cart is empty!' : 'سلتك فارغة!', 'text-yellow-500'); return; }
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const discount = getPromoDiscount(subtotal);
+        const total = subtotal - discount;
+        const notes = document.getElementById('specialNotes').value.trim();
+        let msg = '';
+        if (lang === 'en') {
+            msg = `👑 *TAKEAWAY ORDER — Karachi Biryani*\n\n`;
+            cart.forEach(i => { msg += `▪ ${i.enName} × ${i.qty}  (${i.price * i.qty} SAR)\n`; });
+            if (discount) msg += `\n🎉 Discount: -${discount} SAR\n`;
+            msg += `\n💰 *Total: ${total} SAR*\n`;
+            if (notes) msg += `\n👨‍🍳 Chef Notes: ${notes}\n`;
+            msg += `\n_I will pay at the counter. Thank you._`;
+        } else {
+            msg = `👑 *طلب استلام — كراشي برياني*\n\n`;
+            cart.forEach(i => { msg += `▪ ${i.arName} × ${i.qty}  (${i.price * i.qty} ريال)\n`; });
+            if (discount) msg += `\n🎉 خصم الكود: -${discount} ريال\n`;
+            msg += `\n💰 *المجموع: ${total} ريال*\n`;
+            if (notes) msg += `\n👨‍🍳 ملاحظات للشيف: ${notes}\n`;
+            msg += `\n_سأدفع عند الكاشير. شكراً لكم._`;
+        }
+        
+        let whatsappNumber = "+966500000000"; 
+        window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function toast(icon, msg, colorClass) {
+        const t = document.getElementById('toast');
+        document.getElementById('toastIcon').textContent = icon;
+        document.getElementById('toastIcon').className = `text-base drop-shadow-md ${colorClass || 'text-kb-accent'}`;
+        document.getElementById('toastMsg').textContent = msg;
+        t.style.animation = 'none';
+        void t.offsetWidth;
+        t.style.animation = 'toastPop 3.2s cubic-bezier(0.4,0,0.2,1) forwards';
+    }
+
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    init();
+    </script>
+</body>
+</html>
